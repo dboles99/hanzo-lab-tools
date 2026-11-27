@@ -1,0 +1,13 @@
+# Local outputs: mirrors, snapshots, reports
+evidence/
+data/
+reports/
+# Credentials and local config
+.env
+.env.*
+!templates/env.example
+*.key
+.venv/
+__pycache__/
+.vscode/
+.claude/settings.local.json
