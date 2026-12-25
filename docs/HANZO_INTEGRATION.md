@@ -45,7 +45,7 @@ No SDK was installed or authenticated API functionality tested in this task.
 
 ## Optional next integration
 
-1. Use `scripts/Hanzo-Models.ps1` to save a read-only live model catalog when you
+1. Use `scripts/hanzo_models.py` to save a read-only live model catalog when you
    choose to inspect the service. It sends no task evidence and no credential.
 2. Inspect the inactive MCP example under integrations/. It follows the documented
    `npx -y hanzo mcp` shape. Verify/pin a package release before use; do not copy

@@ -16,7 +16,7 @@ key, key id or secret value.
 | `scripts/scan_key_shapes.py` | Scans a Git repo's tracked files for `sk-`/`pk-` key shapes, and, if `HANZO_API_KEY` is set, for the live value in files and all history. Prints paths and counts only. |
 | `scripts/hanzo_docs_mirror.py` | Mirrors docs.hanzo.ai (`llms-full.txt`) into per-page Markdown with an index, masking key-shaped examples. `diff` lists pages added, removed and changed between snapshots. |
 | `scripts/hanzo_sites_mirror.py` | Mirrors papers.hanzo.ai, proofs.hanzo.network and the public hanzoai GitHub READMEs the same way. It uses sparse clones that never check out agent-instruction files. |
-| `scripts/Hanzo-Models.ps1` | Saves the public model catalog (no key needed). |
+| `scripts/hanzo_models.py` | Saves the public model catalog (no key needed). Python because api.hanzo.ai requires TLS 1.3, which Windows PowerShell does not support. |
 | `scripts/Test-HanzoApi.ps1` | Lists models and makes one tiny chat call with `HANZO_API_KEY`, printing status and token usage only. |
 
 `integrations/hanzo-mcp.example.json` is an inactive MCP server example. `templates/` holds a task
