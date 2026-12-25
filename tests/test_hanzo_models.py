@@ -1,5 +1,8 @@
 import importlib.util
 import json
+import os
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -28,13 +31,15 @@ class CapturedResponse:
 
 class HanzoModelsTests(unittest.TestCase):
     def setUp(self):
-        self.tmp = Path(__file__).resolve().parent / "tmp_hanzo_models"
-        self.tmp.mkdir(exist_ok=True)
+        self.tmpdir = tempfile.TemporaryDirectory()
+        self.tmp = Path(self.tmpdir.name)
+        self._stdout = sys.stdout
+        sys.stdout = open(os.devnull, "w")
 
     def tearDown(self):
-        for child in self.tmp.iterdir():
-            child.unlink()
-        self.tmp.rmdir()
+        sys.stdout.close()
+        sys.stdout = self._stdout
+        self.tmpdir.cleanup()
 
     def test_bytes_saved_unchanged_and_name_format(self):
         data = json.dumps(MODELS).encode("utf-8")

@@ -2,10 +2,11 @@
 
   python -I scripts/hanzo_models.py
 
-api.hanzo.ai accepts only TLS 1.3, which Windows PowerShell's web commands do
-not support, so this is Python instead of PowerShell. It fetches the public
-model catalog (no key, no Authorization header) and saves the response bytes
-unchanged to evidence/hanzo-catalog/models-<UTC stamp>.json.
+api.hanzo.ai accepts only TLS 1.3. Windows 10's built-in TLS does not support
+TLS 1.3, so web commands fail in Windows PowerShell 5.1 and PowerShell 7 on
+Windows; PowerShell on Linux works. This is Python instead of PowerShell. It
+fetches the public model catalog (no key, no Authorization header) and saves
+the response bytes unchanged to evidence/hanzo-catalog/models-<UTC stamp>.json.
 """
 import datetime as dt
 import json
